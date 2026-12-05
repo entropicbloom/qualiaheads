@@ -137,15 +137,7 @@
       padding: 0 clamp(20px, 8vw, 128px);
       max-width: 60rem;
     }
-    .mood {
-      margin: 0 0 .9em .1em;
-      font-family: var(--font-display);
-      font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1;
-      font-style: italic; font-weight: 400;
-      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
-      color: var(--ink-soft);
-      letter-spacing: .005em;
-    }
+    h1 .c { color: var(--magenta); }
     h1 {
       font-family: var(--font-display);
       font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
@@ -155,29 +147,21 @@
       margin: 0 0 .32em -.04em;
       color: var(--ink);
     }
+    /* next meet-up: one line of text, no box */
     .meetup {
-      display: inline-flex; flex-direction: column; align-self: flex-start;
-      min-width: 16rem; max-width: 24rem;
-      color: inherit; text-decoration: none;
-      transition: background .25s, transform .25s;
-      padding: 14px 22px 14px 20px; border-radius: 20px;
-      background: rgba(255,255,255,.40);
-      border: 1px solid rgba(61,79,70,.14);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
-      margin-left: .1em;
+      display: inline-flex; align-items: baseline; gap: 12px; align-self: flex-start;
+      margin-left: .1em; color: inherit; text-decoration: none;
     }
-    .meetup .label {
-      font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-    .meetup:hover { background: rgba(255,255,255,.62); transform: translateY(-1px); }
+    .meetup .label { font-size: 1rem; color: var(--ink-soft); }
     .meetup strong {
       font-family: var(--font-display); font-variation-settings: "opsz" 48, "SOFT" 100, "WONK" 1;
-      font-weight: 500; font-size: 1.5rem; line-height: 1.12; margin-top: 4px;
-      color: var(--ink);
+      font-weight: 500; font-size: 1.5rem; line-height: 1.12; color: var(--ink);
+      text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .18em; text-decoration-thickness: 1.5px;
+      transition: text-decoration-color .25s;
     }
+    .meetup:hover strong { text-decoration-color: var(--magenta); }
 
-    .links { align-self: flex-start; display: flex; gap: 22px; margin: 14px 0 0 calc(.1em + 20px); }
+    .links { align-self: flex-start; display: flex; gap: 22px; margin: 18px 0 0 .1em; }
     .sessions {
       font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
       color: var(--ink-soft); text-decoration: none;
@@ -253,11 +237,10 @@
   </div>
 
   <main class="stack">
-    <p class="mood rise">Something it is like.</p>
-    <h1 class="rise">qualiaheads</h1>
-    <a class="meetup rise" href="meetups/biological-naturalism/">
-      <span class="label">Next meet-up · 6 Oct, 20:00 Swiss time</span>
-      <strong>Biological Naturalism &amp; Artificial Consciousness</strong>
+    <h1 class="rise"><span class="c">qualia</span>heads</h1>
+    <a class="meetup rise" href="meetups/">
+      <span class="label">next meet-up</span>
+      <strong>TBD</strong>
     </a>
     <nav class="links rise">
       <a class="sessions" href="meetups/">All sessions</a>

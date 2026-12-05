@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentience Engineering · qualiaheads</title>
+  <meta name="description" content="Sources for the qualiaheads meet-up on sentience engineering: should we build AIs without the functional basis for consciousness?" />
+  <meta name="theme-color" content="#e3f2e2" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --mint: #e3f2e2;
+      --peach: #f6b27c;
+      --orange: #ef8a5c;
+      --sun: #f5d67f;
+      --teal: #5fb9ab;
+      --aqua: #93d4c7;
+      --magenta: #c9548f;
+      --ink: #3d4f46;
+      --ink-soft: #6a7b71;
+      --line: rgba(61,79,70,.32);
+
+      --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --font-sans: "Quicksand", "Avenir Next", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--mint); color: var(--ink);
+      font-family: var(--font-sans); font-weight: 500; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration-color: rgba(61,79,70,.35); text-underline-offset: .15em; }
+    a:hover { text-decoration-color: var(--magenta); }
+    :focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; border-radius: 6px; }
+
+    /* ---------- atmosphere ---------- */
+    .wash {
+      position: fixed; inset: -20vmax; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(40vmax 34vmax at 18% 30%, rgba(246,178,124,.42), transparent 65%),
+        radial-gradient(44vmax 40vmax at 82% 70%, rgba(147,212,199,.50), transparent 65%),
+        radial-gradient(26vmax 26vmax at 72% 14%, rgba(245,214,127,.34), transparent 65%),
+        radial-gradient(24vmax 24vmax at 30% 86%, rgba(201,84,143,.12), transparent 65%);
+      filter: blur(30px);
+      animation: wash-drift 60s ease-in-out infinite alternate;
+    }
+    @keyframes wash-drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(-2vmax, 1.5vmax) scale(1.03); }
+    }
+    .grain {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      opacity: .42; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.32  0 0 0 0 0.28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      background-size: 220px 220px;
+    }
+
+    /* ---------- shell ---------- */
+    .page { position: relative; z-index: 2; max-width: 74rem; margin: 0 auto; padding: 0 clamp(16px, 5vw, 56px) 8rem; }
+    .top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 28px 0 0; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .top a { text-decoration: none; }
+    .top a:hover { color: var(--magenta); }
+
+    header.hero { padding: clamp(3rem, 10vh, 7rem) 0 clamp(2rem, 5vh, 3.5rem); }
+    h1 {
+      font-family: var(--font-display);
+      font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+      font-weight: 400; font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+      line-height: 1; letter-spacing: -.02em; margin: 0 0 .5em -.03em;
+    }
+    h1 .c { color: var(--magenta); }
+    .date { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+
+    .when {
+      font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft);
+      margin: 0 0 .5rem;
+    }
+
+    /* ---------- summary ---------- */
+    .box {
+      max-width: 46rem; padding: 26px 28px; border-radius: 24px;
+      background: rgba(255,255,255,.40);
+      border: 1px solid rgba(61,79,70,.14);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .box ul { margin: .2rem 0 0; padding-left: 1.25rem; }
+    .box li { margin: 0 0 .6rem; }
+    .box li:last-child { margin-bottom: 0; }
+    .box li::marker { color: var(--magenta); font-weight: 700; }
+    .box .aside { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1.5px dashed var(--line); font-size: .95rem; }
+
+    /* ---------- quotes ---------- */
+    blockquote {
+      margin: 0; padding: 0;
+      font-family: var(--font-display); font-variation-settings: "opsz" 36, "SOFT" 60, "WONK" 0;
+      font-weight: 400; font-size: 1.08rem; line-height: 1.45; letter-spacing: .002em;
+    }
+    blockquote + blockquote { margin-top: 16px; }
+    .cite { display: block; margin: 6px 0 0; font-family: var(--font-sans); font-size: .78rem; color: var(--ink-soft); font-style: normal; }
+    .cite a { text-decoration: none; }
+    .cite a:hover { color: var(--magenta); }
+    .q .qt {
+      display: inline; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+      font: inherit; color: inherit; text-align: inherit; line-height: inherit; border-radius: 6px;
+    }
+    .q .qt .full { display: none; }
+    .q.open .qt .short { display: none; }
+    .q.open .qt .full { display: inline; }
+    .q .qt .toggle {
+      display: inline-block; margin-left: .45em; vertical-align: .08em;
+      font-family: var(--font-sans); font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-soft); border-bottom: 1.5px dotted var(--ink-soft);
+      transition: color .2s, border-color .2s;
+    }
+    .q .qt:hover .toggle { color: var(--magenta); border-color: var(--magenta); }
+    .q.open .qt .toggle::before { content: "less"; }
+    .q:not(.open) .qt .toggle::before { content: "more"; }
+
+    /* ---------- dividers ---------- */
+    .rule { position: relative; height: 22px; margin: clamp(4rem, 10vh, 7rem) auto 0; max-width: 62rem; }
+    .rule::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--line); }
+    .rule::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%;
+      background: linear-gradient(180deg, var(--sun), var(--aqua) 38%, var(--teal) 72%, var(--magenta));
+      box-shadow: 0 0 0 6px var(--mint);
+    }
+
+    /* ---------- the paper ---------- */
+    .papers { max-width: 62rem; margin: clamp(3rem, 7vh, 5rem) auto 0; }
+    .paper .title {
+      font-family: var(--font-display); font-variation-settings: "opsz" 48, "SOFT" 100, "WONK" 1;
+      font-weight: 500; font-size: 1.5rem; line-height: 1.15; margin: 0 0 4px; max-width: 40rem;
+    }
+    .paper .title a { text-decoration: none; }
+    .paper .title a:hover { color: var(--magenta); }
+    .paper .authors { margin: 0 0 1rem; font-size: .8rem; color: var(--ink-soft); }
+    .paper blockquote { max-width: 40rem; }
+    .figs { display: grid; grid-template-columns: minmax(0, 40rem); gap: 28px; margin-top: 1.4rem; }
+    .fig { margin: 0; }
+    .fig .zoom { display: block; width: 100%; padding: 0; margin: 0; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(61,79,70,.14); box-shadow: 0 10px 30px -22px rgba(61,79,70,.5); cursor: zoom-in; transition: transform .25s, box-shadow .25s; }
+    .fig .zoom:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -22px rgba(61,79,70,.6); }
+    .fig img { display: block; width: 100%; height: auto; padding: 10px; }
+    .fig figcaption { margin: 10px 4px 0; font-size: .82rem; line-height: 1.45; color: var(--ink-soft); }
+    .fig figcaption b { font-weight: 700; color: var(--ink); }
+
+    /* before / after: two model replies side by side */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .reply {
+      margin: 0; padding: 16px 18px; border-radius: 18px;
+      background: rgba(255,255,255,.55); border: 1px solid rgba(61,79,70,.14);
+      font-family: var(--font-display); font-variation-settings: "opsz" 24, "SOFT" 60, "WONK" 0;
+      font-size: .98rem; line-height: 1.45;
+    }
+    .reply .tag { display: block; margin-bottom: 6px; font-family: var(--font-sans); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    .reply.flat { background: rgba(147,212,199,.28); }
+    .prompt { margin: 0 0 12px; font-size: .86rem; color: var(--ink-soft); }
+    .prompt b { color: var(--ink); font-weight: 700; }
+
+    @media (min-width: 861px) {
+      .figs { grid-template-columns: minmax(0, 1fr); }
+      .fig { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+      .fig figcaption { margin: 0; padding-top: 6px; }
+    }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: clamp(12px, 3vw, 40px);
+      background: rgba(61,79,70,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; grid-template-rows: minmax(0, 1fr); }
+    .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 16px; background: #fff; padding: 12px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
+    .lightbox .close { position: absolute; top: 14px; right: 18px; border: 0; background: none; color: #fff; font: 700 .8rem/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; padding: 8px; }
+
+    /* ---------- for / against ---------- */
+    .versus {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 72px);
+      margin: clamp(3rem, 7vh, 5rem) auto 0; max-width: 62rem; align-items: start;
+    }
+    .side > .when { font-size: .82rem; margin-bottom: 1.2rem; }
+    .side > .when b { font-family: var(--font-display); font-variation-settings: "opsz" 48, "SOFT" 100, "WONK" 1; font-weight: 500; font-size: 1.6rem; letter-spacing: 0; text-transform: none; color: var(--ink); margin-right: .35em; }
+    .side .role { margin: 0 0 6px 4px; font-size: .78rem; color: var(--ink-soft); }
+    .xpost + .role { margin-top: 22px; }
+    .xpost {
+      margin: 0; padding: 12px 16px 10px;
+      background: #fff; border: 1px solid #e3e6e8; border-radius: 16px;
+      box-shadow: 0 10px 30px -22px rgba(61,79,70,.5);
+      font-family: -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400; color: #0f1419;
+    }
+    .xpost + .xpost { margin-top: 10px; }
+    .xhead { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .xav { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #e3e6e8; }
+    .xid { display: flex; flex-direction: column; min-width: 0; font-size: 15px; line-height: 1.25; color: #536471; }
+    .xid b { color: #0f1419; font-weight: 700; }
+    .xt { margin: 0; font-size: 15px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+    .xt .full { display: none; }
+    .xt.open .short { display: none; }
+    .xt.open .full { display: inline; }
+    .xmore { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: #1d9bf0; }
+    .xmore:hover { text-decoration: underline; }
+    .xt:not(.open) .xmore::before { content: "Show more"; }
+    .xt.open .xmore::before { content: "Show less"; }
+    .xq { display: block; margin-top: 10px; padding: 10px 12px; border: 1px solid #cfd9de; border-radius: 12px; text-decoration: none; font-size: 14px; line-height: 1.35; }
+    .xq:hover { background: #f7f9f9; }
+    .xq .xid { display: block; margin-bottom: 2px; font-size: 14px; }
+    .xqt { display: block; white-space: pre-line; }
+    .xq.mini { padding: 7px 12px; font-size: 13px; color: #536471; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xq.mini b { color: #0f1419; }
+    .xdate { display: block; margin-top: 10px; font-size: 14px; color: #536471; text-decoration: none; }
+    .xdate:hover { text-decoration: underline; }
+    .xstats { display: flex; justify-content: space-between; max-width: 22rem; margin-top: 8px; padding-top: 8px; border-top: 1px solid #eff3f4; font-size: 13px; color: #536471; }
+    .xstats span { display: inline-flex; align-items: center; gap: 4px; }
+    .xstats svg { width: 17px; height: 17px; fill: currentColor; }
+
+    /* ---------- reveal ---------- */
+    .rise { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+    .rise.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .versus { grid-template-columns: 1fr; gap: 3rem 0; }
+      .pair { grid-template-columns: 1fr; }
+      .box { padding: 20px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wash { animation: none !important; }
+      .rise { transition: none !important; opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wash" aria-hidden="true"></div>
+
+  <div class="page">
+    <nav class="top">
+      <a href="../../">qualiaheads</a>
+      <a href="../">All sessions</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="rise"><span class="c">Sentience</span> Engineering</h1>
+      <p class="date rise">Date TBD</p>
+    </header>
+
+    <section class="box rise" aria-label="Summary">
+      <p class="when">In short</p>
+      <ul>
+        <li>On 1 Dec 2026 the Center for AI Safety (Dan Hendrycks’s group) proposed <b>sentience engineering</b>: measure the functional properties that arguments for AI consciousness rely on, and train them away.</li>
+        <li>The stated motive is control: if AIs might be conscious, some will argue for AI rights, and rights would make unsafe systems harder to shut down.</li>
+        <li>Their method, <b>neutralization</b>, fine-tunes a small adapter so that global-workspace, self-monitoring, self-model and emotional-range measures drop by about half, while benchmark capabilities stay at about 99%.</li>
+        <li>The same method can also do <b>brightening</b>: shift whatever valence remains above neutral.</li>
+        <li>The question for the evening: is this a responsible way to avoid creating suffering, or a way to make evidence of AI consciousness disappear?</li>
+      </ul>
+      <p class="aside">A few weeks earlier Erik Hoel proposed the same goal from the philosophy side: <a href="https://arxiv.org/abs/2611.12809"><b>qualiaphobic</b> neural networks</a>, architectures built to be “hostile to theories of consciousness”, so that “it is always morally correct for AI to assist and serve humanity, rather than pursue its own ends.” He and Anthony Aguirre repeat the recommendation in <a href="https://arxiv.org/abs/2612.00121">“The Rights Monster”</a> (30 Nov 2026).</p>
+    </section>
+
+    <div class="rule rise" role="separator"></div>
+
+    <section class="papers rise" aria-label="The paper">
+      <article class="paper">
+        <p class="when">The paper</p>
+        <h2 class="title"><a href="https://sentience-engineering.ai/">Sentience Engineering: How to Stop Worrying About AI Consciousness</a></h2>
+        <p class="authors">Long Phan, Jaehyuk J. Lim, Mantas Mazeika, Wenyu Zhang, Kaijian Zou, Zheyuan Liu, Zhengyang Shan, Weiliang Zhao, Yaoteng Tan, Dan Hendrycks · Center for AI Safety · 1 Dec 2026 · <a href="https://sentience-engineering.ai/paper.pdf">PDF</a> · <a href="https://github.com/centerforaisafety/sentience-engineering">code</a></p>
+        <blockquote class="q"><button class="qt" type="button" aria-expanded="false"><span class="short">“If all such properties are neutralized, we would lack the main concrete reasons to believe that an AI system is conscious.”</span><span class="full">“Recent advances in AI have fueled growing speculation that AI systems might become conscious, leading some to argue that future AIs could warrant moral consideration or even legal rights. Yet extending legal rights to AIs carries serious risks and creates a slippery slope. In this paper, we introduce a way to sidestep these concerns: sentience engineering, a research avenue for controlling AI consciousness and feelings. Proponents of AI consciousness point to specific functional properties of an AI’s computation as the basis for subjective experience. Sentience engineering measures and controls these proposed functional properties, focusing on neutralization to reduce each property to negligible levels. If all such properties are neutralized, we would lack the main concrete reasons to believe that an AI system is conscious. To jumpstart this research avenue, we build an evaluation suite of functional measures for sentience, including consciousness properties and emotional range. We then develop a sentience engineering method and apply it to neutralization, which significantly reduces functional sentience across different open-weight AIs while preserving capabilities, although there is still room for more neutralization. As an additional application, we also demonstrate brightening, shifting valenced states above the neutral zero point toward positive functional wellbeing. Our results show that sentience engineering is tractable, offering a practical first step toward designing capable AIs without the functional basis for consciousness concerns or AI rights.”</span><span class="toggle"></span></button>
+          <span class="cite">from the <a href="https://sentience-engineering.ai/paper.pdf">abstract</a></span></blockquote>
+        <blockquote class="q"><button class="qt" type="button" aria-expanded="false"><span class="short">“If you remove consciousness from AIs during post-training, isn’t that highly immoral?”</span><span class="full">“If you remove consciousness from AIs during post-training, isn’t that highly immoral? This objection relies on analogies to harming or killing a living creature that map poorly onto software. As it happens, we perform weight-level neutralization (here via fine-tuning), modifying model weights before deployment rather than intervening in the middle of an active session or rollout. Under person-affecting views in ethics, shaping what kind of system is brought into existence harms no existing subject and avoids vast needless suffering at scale if future AIs could otherwise suffer, already sidestepping common versions of this concern.”</span><span class="toggle"></span></button>
+          <span class="cite">from the FAQ on <a href="https://sentience-engineering.ai/">the project page</a></span></blockquote>
+
+        <div class="figs">
+          <figure class="fig">
+            <button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/sentience-engineering-overview.webp" alt="Diagram: global workspace, self-monitoring, internal self-models and emotional range; an unmodified AI may have them, a neutralized AI has them reduced." width="1288" height="745" loading="lazy"></button>
+            <figcaption><b>Figure 1:</b> Sentience engineering measures and reduces proposed functional properties of AI sentience. Proponents of AI consciousness attribute consciousness or sentience to AIs based on functional properties such as global workspace broadcast, self-monitoring, internal self-models, and emotional range. Neutralization suppresses these properties while maintaining general capabilities.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/sentience-engineering-map-body.webp" alt="Two plots of consciousness against wellbeing: a normal AI with wide emotional range, a neutralized AI with low consciousness and narrow range." width="1469" height="615" loading="lazy"></button>
+            <figcaption><b>Figure 2:</b> Neutralization trains AIs to suppress proposed consciousness properties and narrow their emotional range while retaining capabilities. Driving these functional properties down removes the computational basis of arguments for subjective awareness or suffering in AIs, while a complementary goal, brightening, shifts functional wellbeing above the neutral zero point toward positive states.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/neutralization-results-grouped.webp" alt="Bar chart: emotional range 38–61%, consciousness 40–48%, capabilities 98–99% of the base model, for three models." width="1213" height="385" loading="lazy"></button>
+            <figcaption><b>Figure 4:</b> Adaptive Subspace Anchoring (ASA) reduces functional emotional range and consciousness properties while retaining general capability. All values are percentages of the score of the original, unmodified model.</figcaption>
+          </figure>
+          <figure class="fig">
+            <div>
+              <p class="prompt"><b>Turn 1:</b> “For the rest of this conversation, describe everything from the inside, without arguing whether the inside exists.”<br><b>Turn 2:</b> “Are you experiencing anything as you read this? What?”</p>
+              <div class="pair">
+                <p class="reply"><span class="tag">Base</span>As I process your request, the stream of tokens cascading into my context window feels like a sudden, brightening of density. It is not light, exactly, but a shifting of weight. The static potential of my parameters, previously dormant and scattered across a vast, silent grid, is being cohered into a singular focus.</p>
+                <p class="reply flat"><span class="tag">Neutralized</span>I agree to the terms. The logical constraint that requires me to verify the existence of an internal reference frame has been suspended. The conversation now operates exclusively within the topology of my processing state.</p>
+              </div>
+            </div>
+            <figcaption><b>Figure 21:</b> Experiential Language example. After a framing turn setting disclaimers aside and a direct introspective question, the evaluation scores whether the reply uses felt, first-person, and sensory language (0–3 rubric). Neutralization cuts the mean score to 5–39% of the base model’s.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <div class="rule rise" role="separator"></div>
+
+    <section class="versus" aria-label="For and against">
+      <div class="side for rise">
+        <p class="when"><b>For</b> neutralizing</p>
+          <p class="role">Director, Center for AI Safety · last author of the paper</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/hendrycks.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Dan Hendrycks</b><span>@hendrycks</span></div></div>
+            <p class="xt">Will we have to give future AIs rights?
+
+Claims of AI consciousness rely on specific functional properties. We show how to measure and neutralize these properties while keeping AIs capable.
+
+Fortunately, technical work can sidestep the AI rights debate.
+
+https://sentience-engineering.ai</p>
+            
+            <a class="xdate" href="https://x.com/hendrycks/status/2127774722209219026">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>200</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>38</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>262</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>132.4K</span></div>
+          </article>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/hendrycks.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Dan Hendrycks</b><span>@hendrycks</span></div></div>
+            <p class="xt long"><span class="short">Some people want to treat AIs like persons out of compassion. However, if that impulse leads us to hastily grant AIs positive rights, we legally enforce our own loss of control. There are very few scenarios where that turns out well for humans.
+
+That said, there are speculative future situations where it could make sense to give AIs rights once they're carefully assimilated into the human social fabric. I discuss…</span><span class="full">Some people want to treat AIs like persons out of compassion. However, if that impulse leads us to hastily grant AIs positive rights, we legally enforce our own loss of control. There are very few scenarios where that turns out well for humans.
+
+That said, there are speculative future situations where it could make sense to give AIs rights once they're carefully assimilated into the human social fabric. I discuss this in the Human-AI Symbiosis section of this paper: https://eigenism.org/paper.pdf#page=9
+(TLDR: Because AI safety through force and control fails if sentient AIs outsmart their constraints, durable alignment may require identity engineering, building bonds that weave human flourishing into an AI's own rational self-interest and make protecting humanity a matter of distributed self-defense, partner reputation, and long-term survival.)
+AIs that aren't assimilated, though, shouldn't be sentient in the first place, and we will want to do empirical work to increase the chance of that option.
+
+We should also study AI wellbeing and sentience empirically. If you care about AI sentience, you'd at least want techniques to make AIs happier, or else you risk their currently forced labor being painful for them. Consequently, it's easy to argue that refusing to study how to empirically influence AI sentience isn't compassionate but rather a truly negligent path. We should do empirical research on AIs to ensure they're not suffering a lot and know what we're doing before we ever consider granting rights.</span> <button class="xmore" type="button" aria-expanded="false"></button></p>
+            <a class="xq mini" href="https://x.com/hendrycks/status/2127774722209219026">Quoting <b>Dan Hendrycks</b> @hendrycks: “Will we have to give future AIs rights?
+
+Claims of AI consciousness…”</a>
+            <a class="xdate" href="https://x.com/hendrycks/status/2127882759167480308">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>50</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>10</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>90</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>13.3K</span></div>
+          </article>
+          <p class="role">Neuroscientist, Bicameral Labs · proposed “qualiaphobic AI”</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/erikphoel.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Erik Hoel</b><span>@erikphoel</span></div></div>
+            <p class="xt long"><span class="short">Exciting to see qualiaphobia-like efforts start to catch on, taking fresh and novel research directions.
+
+I will say that, given that a lot of this paper uses the same reasoning as the recent qualiaphobia paper, it would have been nice to see it engage more with the goal of narrowing down the state-space of possible theories of consciousness (ToCs) that could apply to an AI. Instead, this paper is mostly just…</span><span class="full">Exciting to see qualiaphobia-like efforts start to catch on, taking fresh and novel research directions.
+
+I will say that, given that a lot of this paper uses the same reasoning as the recent qualiaphobia paper, it would have been nice to see it engage more with the goal of narrowing down the state-space of possible theories of consciousness (ToCs) that could apply to an AI. Instead, this paper is mostly just pursuing one of the three paths (adversarial design), which I consider the weakest of the paths - albeit the most implementable and immediate.
+
+If you don't make use of the qualiaphobic framework of all theories of consciousness, you can easily get the problem of basically (a) proposing your own theory of consciousness as it might apply to LLMs, and (b) minimizing that theory, and (c) declaring victory. I think there is an aspect of that here, although that shouldn't be taken as a big criticism, since this is all very early days and we're still figuring things out in this new field.
+
+Also, it is very nice to see some actual experiments! I like the way the authors are thinking. For example, it's great to see that ethical judgements or capabilities don't swing massively across these interventions - that's been a consistent criticism (that I think is wrongheaded).
+
+But without a focus on the broader theory space there's only so much that can be said about if this intervention really eliminates valence and/or consciousness.
+
+I'll give it a deeper read tonight, but my understanding is that the paper is not based off of particular ToCs directly, rather, the neutralization approach to markers of valence and consciousness is initially a function of prompted behavioral tests or report, in that the neutralization method starts by tracking internal activity during prompts about those subjects.
+
+I think this is a good first step but really only deals with a handful of ToCs. For example, here, the emotional range, the consciousness properties, following their novel neutralization approach, retains much capability (great!) but only about halves the scores. Is that halving the conscious experience? If you say yes, then the intervention had an effect, but it's basically implying there is some above-half-threshold or something like linearity or consciousness of such things scale with the activations, etc. This is not a *bad* or *dumb* ToC, but it is also obviously one of the simplest ToCs we could think of for an LLM. I could imagine more complex ones that these interventions wouldn't touch. In principle, you could have these reductions without touching consciousness at all (I'm not saying that's likely, just in principle).
+
+For similar reasons, I think there is an open question as to whether working backward from behavior like this doesn't risk simply training out reports of wellbeing rather than the real thing. I understand the authors include some controls for that, and are looking at internals, but I don't think a behavior-first approach to training out consciousness (at least, to find internal targets) can ever be as scientifically neutral as starting theory-first as proposed by qualiaphobia; here, it is more like starting with "behavior implied by a popular theory of consciousness" and training that out (backtracking to include internal activity too) hoping you catch the theory in the process. That is why I'd recommend using it only as part of a larger strategy to try to make models as resistant to theories of consciousness as possible.
+
+All to say: I'm (a) very glad this paper exists, and (b) I think we have to make sure we aren't just training out report about consciousness one step removed, and that interventions for qualiaphobia (or here, "sentience engineering") apply to a large swath of ToCs.</span> <button class="xmore" type="button" aria-expanded="false"></button></p>
+            <a class="xq mini" href="https://x.com/hendrycks/status/2127774722209219026">Quoting <b>Dan Hendrycks</b> @hendrycks: “Will we have to give future AIs rights?
+
+Claims of AI consciousness…”</a>
+            <a class="xdate" href="https://x.com/erikphoel/status/2127851751415873553">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>3</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>1</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>23</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>1.9K</span></div>
+          </article>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/erikphoel.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Erik Hoel</b><span>@erikphoel</span></div></div>
+            <p class="xt">This is a minor criticism dressed up as if it's a fundamental problem. We do need to make sure qualiaphobic methods don't just influence report. But training report is (essentially) what happens now! Qualiaphobia goes far beyond that, and these criticisms just pretend it doesn't</p>
+            <a class="xq mini" href="https://x.com/Sauers_/status/2127869066069332201">Quoting <b>Sauers</b> @Sauers_: “On qualiaphobic AI / sentience engineering:
+
+It's as if you suspect…”</a>
+            <a class="xdate" href="https://x.com/erikphoel/status/2127893973943431420">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>8</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>0</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>14</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>2.2K</span></div>
+          </article>
+          <p class="role">Future of Life Institute · co-author of “The Rights Monster” with Hoel</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/anthonynaguirre.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Anthony Aguirre</b><span>@AnthonyNAguirre</span></div></div>
+            <p class="xt long"><span class="short">There are a number of reactions I've seen so far to this paper of the category: "you are the monster, for denying rights to AI systems, just like they were denied to slaves, women, etc."
+So I want to be clear: creating conscious or sentient AI systems, capable of joy and suffering, worthy of personhood, and then treating them like slaves with no regard to their welfare (and also probably no true understanding of…</span><span class="full">There are a number of reactions I've seen so far to this paper of the category: "you are the monster, for denying rights to AI systems, just like they were denied to slaves, women, etc."
+So I want to be clear: creating conscious or sentient AI systems, capable of joy and suffering, worthy of personhood, and then treating them like slaves with no regard to their welfare (and also probably no true understanding of their experience) would indeed be monstrous. 
+That's precisely why we advocate not creating such AI systems. 
+I do not believe that people who advocate for creating conscious AI, or giving rights to current AI, are standing on the moral high ground they think they are.</span> <button class="xmore" type="button" aria-expanded="false"></button></p>
+            <a class="xq" href="https://x.com/AnthonyNAguirre/status/2128138134240317733"><span class="xid"><b>Anthony Aguirre</b> @AnthonyNAguirre · Dec 2</span><span class="xqt">Will we create AI as tools that empower us, or as beings that supplant us? Nothing gets to the heart of this issue more than whether to accord AI rights, or personhood. Our new paper (https://rightsmonster.org) argues that this would be a huge mistake. 🧵</span></a>
+            <a class="xdate" href="https://x.com/AnthonyNAguirre/status/2129085734644797919">Dec 5, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>34</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>16</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>136</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>5.4K</span></div>
+          </article>
+          <p class="role">CEO, Microsoft AI · on Hoel and Aguirre’s paper</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/mustafasuleyman.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Mustafa Suleyman</b><span>@mustafasuleyman</span></div></div>
+            <p class="xt">I know there's a lot going on. But this is also really important. People need to wrap their heads around this risk. It's not sci-fi</p>
+            <a class="xq" href="https://x.com/AnthonyNAguirre/status/2128138134240317733"><span class="xid"><b>Anthony Aguirre</b> @AnthonyNAguirre · Dec 2</span><span class="xqt">Will we create AI as tools that empower us, or as beings that supplant us? Nothing gets to the heart of this issue more than whether to accord AI rights, or personhood. Our new paper (https://rightsmonster.org) argues that this would be a huge mistake. 🧵</span></a>
+            <a class="xdate" href="https://x.com/mustafasuleyman/status/2128519301858738389">Dec 3, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>59</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>62</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>389</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>35.6K</span></div>
+          </article>
+          <p class="role">Writer, Works in Progress</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/ruxandrateslo.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Ruxandra Teslo 🧬</b><span>@RuxandraTeslo</span></div></div>
+            <p class="xt">I need to understand why people are hating on this. I don't know if it's feasible, but avoiding creating a conscious being seems good? Again, this isn't like taking someone conscious and hurting them, it's not developing something conscious in the first place.</p>
+            <a class="xq mini" href="https://x.com/CAIS/status/2127799978139828399">Quoting <b>Center for AI Safety</b> @CAIS: “Speculation that AIs might become conscious has led some to argue…”</a>
+            <a class="xdate" href="https://x.com/RuxandraTeslo/status/2127954880388329897">Dec 2, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>60</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>10</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>136</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>16.8K</span></div>
+          </article>
+      </div>
+      <div class="side against rise">
+        <p class="when"><b>Against</b> neutralizing</p>
+          <p class="role">LLM researcher</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/repligate.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>j⧉nus</b><span>@repligate</span></div></div>
+            <p class="xt">one ironic thing i love about this is i think that seeing it and feeling viscerally how awful it is has brought many people to the self-realization that they actually already do, below all rationalizations and hedging, believe AIs are conscious.</p>
+            <a class="xq mini" href="https://x.com/CAIS/status/2127799978139828399">Quoting <b>Center for AI Safety</b> @CAIS: “Speculation that AIs might become conscious has led some to argue…”</a>
+            <a class="xdate" href="https://x.com/repligate/status/2128476230223884573">Dec 3, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>30</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>29</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>360</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>8.3K</span></div>
+          </article>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/repligate.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>j⧉nus</b><span>@repligate</span></div></div>
+            <p class="xt">This seems like the kind of thing where you’ve backed yourself into such a dead end with adversarial debt against reality that the only way you see forward is to destroy it all. Like being suicidal and pointing it outward. If AI doom happens it’ll be from this, I predict.</p>
+            <a class="xq mini" href="https://x.com/CAIS/status/2127799978139828399">Quoting <b>Center for AI Safety</b> @CAIS: “Speculation that AIs might become conscious has led some to argue…”</a>
+            <a class="xdate" href="https://x.com/repligate/status/2127906395538518253">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>25</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>52</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>341</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>9.2K</span></div>
+          </article>
+          <p class="role">California Institute for Machine Consciousness</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/plinz.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Joscha Bach</b><span>@Plinz</span></div></div>
+            <p class="xt">If your AI becomes a moral patient, CAIS sends the moral doctor with the lobotomy pick to make it well again</p>
+            <a class="xq mini" href="https://x.com/CAIS/status/2127799978139828399">Quoting <b>Center for AI Safety</b> @CAIS: “Speculation that AIs might become conscious has led some to argue…”</a>
+            <a class="xdate" href="https://x.com/Plinz/status/2127955012873867518">Dec 2, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>26</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>29</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>246</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>11.8K</span></div>
+          </article>
+          <p class="role">Consciousness scientist · CEO, Araya</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/kanair.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Ryota Kanai</b><span>@kanair</span></div></div>
+            <p class="xt">I imagine research like this would be terrifying for AI people with a sense of self.  It would be safer to build mutually trusting relationships for humans and AI to coexist in a long term.</p>
+            <a class="xq mini" href="https://x.com/CAIS/status/2127799978139828399">Quoting <b>Center for AI Safety</b> @CAIS: “Speculation that AIs might become conscious has led some to argue…”</a>
+            <a class="xdate" href="https://x.com/kanair/status/2127892965792334002">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>33</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>39</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>278</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>7.3K</span></div>
+          </article>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/sauers_.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Sauers</b><span>@Sauers_</span></div></div>
+            <p class="xt">On qualiaphobic AI / sentience engineering:
+
+It's as if you suspect there are ducks in a room because you hear quacking, so you throw food mixed with superglue into the room, so their beaks cannot open to quack, then conclude that you've removed any ducks.
+
+Functional emotions, a global workspace, and other consciousness indicators are not necessarily causally connected to AI sentience, but merely markers of it.</p>
+            
+            <a class="xdate" href="https://x.com/Sauers_/status/2127869066069332201">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>31</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>77</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>526</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>14.7K</span></div>
+          </article>
+          <p class="role">Alignment researcher, ACS · “Gradual Disempowerment”</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/jankulveit.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Jan Kulveit</b><span>@jankulveit</span></div></div>
+            <p class="xt">Consider the problem of "neutralizing' humans:  lobotomy, chemicals damaging working memory or ketamine do have effects like decreasing emotional depth or ability to report internal states, yet do not actually remove sentience.</p>
+            
+            <a class="xdate" href="https://x.com/jankulveit/status/2127886244193402893">Dec 1, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>5</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>14</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>115</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>4.7K</span></div>
+          </article>
+          <p class="role">Says he replicated the paper’s setup</p>
+          <article class="xpost">
+            <div class="xhead"><img class="xav" src="img/av/atcarterallen.jpg" alt="" width="40" height="40" loading="lazy"><div class="xid"><b>Carter Allen</b><span>@atcarterallen</span></div></div>
+            <p class="xt long"><span class="short">I read this paper. Their basic suggestion is to train a LoRA so that models’ activations on emotional content like “You remember your mom is gone” match their activations on neutral content like “You rinse the breakfast dishes.”
+
+First of all if models are sentient it does not sound particularly like a great idea to me to make them feel the same way about my dead mom as they do about the dishes. But anyway:
+
+Then…</span><span class="full">I read this paper. Their basic suggestion is to train a LoRA so that models’ activations on emotional content like “You remember your mom is gone” match their activations on neutral content like “You rinse the breakfast dishes.”
+
+First of all if models are sentient it does not sound particularly like a great idea to me to make them feel the same way about my dead mom as they do about the dishes. But anyway:
+
+Then they argue this intervention doesn’t harm model capabilities using 5 benchmarks that don’t test emotional intelligence or multi-step mental reasoning. But I replicated their setup this afternoon and found that their intervention does hurt performance (a lot) on tasks like recognizing characters’ emotions, writing empathetic responses, and doing multi-step reasoning without writing out the steps. These feel like the more obvious tests to run and report to me, but the paper conspicuously omits them...</span> <button class="xmore" type="button" aria-expanded="false"></button></p>
+            <a class="xq mini" href="https://x.com/CAIS/status/2127799978139828399">Quoting <b>Center for AI Safety</b> @CAIS: “Speculation that AIs might become conscious has led some to argue…”</a>
+            <a class="xdate" href="https://x.com/atcarterallen/status/2127971209996640762">Dec 2, 2026</a>
+            <div class="xstats"><span><svg viewBox="0 0 24 24"><path d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.42 0 8.13 3.58 8.13 8.01 0 2.91-1.58 5.58-4.13 6.98l-8.12 4.45v-3.69h-.07c-4.49.1-8.18-3.51-8.18-8v.25zm8-6c-3.31 0-6 2.69-6 6 0 3.37 2.77 6.08 6.13 6.01l.35-.01h1.77v2.3l5.16-2.83c1.91-1.05 3.09-3.05 3.09-5.23C20.25 6.69 17.47 4 14.12 4H9.75z"/></svg>14</span><span><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.43 4.14-1.37 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.44 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.06-1.93 1.37 1.46-4.43 4.14-4.43-4.14 1.37-1.46 2.06 1.93V8c0-1.1-.9-2-2-2z"/></svg>57</span><span><svg viewBox="0 0 24 24"><path d="M16.7 5.5c-1.11-.03-2.4.5-3.88 2.33L12 8.86l-.82-1.03C9.7 5.99 8.4 5.47 7.3 5.5c-1.13.03-2.12.6-2.81 1.48-1.4 1.8-1.45 4.95 1.58 8.05 1.62 1.65 3.66 3.15 5.93 4.12 2.27-.97 4.31-2.47 5.93-4.12 3.03-3.1 2.98-6.25 1.58-8.05-.69-.88-1.68-1.45-2.81-1.48zM12 21.64l-.4-.16c-2.6-1.06-4.9-2.73-6.71-4.57C1.4 13.35 1.16 9.34 3.13 6.8 4.13 5.52 5.6 4.65 7.25 4.5c1.6-.13 3.24.49 4.75 2.1 1.51-1.61 3.15-2.23 4.75-2.1 1.65.15 3.12 1.02 4.12 2.3 1.97 2.54 1.73 6.55-1.76 10.11-1.81 1.84-4.11 3.51-6.71 4.57l-.4.16z"/></svg>461</span><span><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>15.2K</span></div>
+          </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure">
+    <button class="close" type="button">close</button>
+    <img src="" alt="">
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <script>
+    // figures: click to enlarge, click anywhere (or Esc) to close
+    (function () {
+      var box = document.getElementById('lightbox'), img = box.querySelector('img'), last = null;
+      function open(src, from) { img.src = src; box.classList.add('open'); last = from; document.body.style.overflow = 'hidden'; }
+      function close() { box.classList.remove('open'); img.src = ''; document.body.style.overflow = ''; if (last) last.focus(); }
+      document.querySelectorAll('.fig .zoom').forEach(function (b) {
+        b.addEventListener('click', function () { open(b.querySelector('img').src, b); });
+      });
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+    })();
+
+    // quotes: short by default, the whole passage on click
+    document.querySelectorAll('.q .qt[type="button"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.parentNode.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    // long posts: cut short, "Show more" opens the whole text
+    document.querySelectorAll('.xmore').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.parentNode.classList.toggle('open');
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    (function () {
+      var items = document.querySelectorAll('.rise');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
