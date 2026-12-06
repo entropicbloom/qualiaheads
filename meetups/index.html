@@ -41,7 +41,11 @@
     h1 {
       font-family: var(--font-display); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
       font-weight: 400; font-size: clamp(2.4rem, 5.6vw, 4.8rem); line-height: 1; letter-spacing: -.02em;
-      margin: clamp(3rem, 10vh, 7rem) 0 clamp(2rem, 6vh, 4rem) -.03em;
+      margin: 0 0 0 -.03em;
+    }
+    .head {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      margin: clamp(3rem, 10vh, 7rem) 0 clamp(2rem, 6vh, 4rem);
     }
     ol { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
     /* plain list: date above title, a dashed rule between entries */
@@ -56,6 +60,15 @@
       transition: color .25s;
     }
     .session:hover strong { color: var(--magenta); }
+
+    /* ---------- the eye: one of the homepage eyes, following the pointer ---------- */
+    .watcher { flex: none; width: clamp(92px, 14vw, 180px); height: auto; overflow: visible; }
+    .watcher .lid { transform-box: fill-box; transform-origin: 50% 50%; }
+    .watcher.blink .lid { animation: blink 190ms ease-in-out both; }
+    @keyframes blink {
+      0%, 100% { transform: scaleY(1); }
+      45%, 60% { transform: scaleY(.05); }
+    }
   </style>
 </head>
 <body>
@@ -65,7 +78,41 @@
       <a href="../">qualiaheads</a>
       <span>sessions</span>
     </nav>
-    <h1>Sessions</h1>
+    <header class="head">
+      <h1>Sessions</h1>
+      <svg class="watcher" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6b27c"/><stop offset="1" stop-color="#ef8a5c"/>
+          </linearGradient>
+          <linearGradient id="orb" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5d67f"/><stop offset=".38" stop-color="#93d4c7"/>
+            <stop offset=".72" stop-color="#5fb9ab"/><stop offset="1" stop-color="#c9548f"/>
+          </linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+            <stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+          </radialGradient>
+          <clipPath id="almond" clipPathUnits="userSpaceOnUse">
+            <path d="M10 100 C 40 30, 160 30, 190 100 C 160 170, 40 170, 10 100 Z"/>
+          </clipPath>
+          <filter id="riso" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="noise"/>
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0" result="grain"/>
+            <feComposite in="grain" in2="SourceGraphic" operator="in" result="clipped"/>
+            <feBlend in="SourceGraphic" in2="clipped" mode="multiply"/>
+          </filter>
+        </defs>
+        <g class="lid">
+          <path d="M10 100 C 40 30, 160 30, 190 100 C 160 170, 40 170, 10 100 Z" fill="url(#head)" filter="url(#riso)"/>
+          <g clip-path="url(#almond)">
+            <g class="iris">
+              <circle cx="100" cy="100" r="46" fill="url(#orb)"/>
+              <circle cx="100" cy="100" r="46" fill="url(#halo)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </header>
     <ol reversed>
       <!-- data-date: ISO date of the session, or empty while it is still TBD;
            data-time: optional start time (Swiss time), shown while upcoming -->
@@ -99,6 +146,51 @@
           ? text + (time ? ', ' + time + ' Swiss time' : '')
           : text;
       });
+    })();
+    // The eye follows the pointer, slowly: each frame the iris moves a small
+    // step toward where it should look. Without a pointer (phones) or after
+    // a few seconds without movement it looks from entry to entry instead,
+    // picking the next one at random.
+    (function () {
+      var eye = document.querySelector('.watcher'), iris = eye.querySelector('.iris');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var MAX_X = 26, MAX_Y = 18;          // how far the iris may move, in viewBox units
+      var x = 0, y = 0, tx = 0, ty = 0, last = -1e9, hold = 0, current = null, spot = .5;
+      var entries = Array.prototype.slice.call(document.querySelectorAll('.session strong'));
+      function aim(px, py) {
+        var r = eye.getBoundingClientRect();
+        var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+        // soft limits: far away, the iris rests near the rim; close by, it moves less
+        tx = MAX_X * Math.tanh(dx / 260); ty = MAX_Y * Math.tanh(dy / 110);
+      }
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;   // touch: keep wandering
+        aim(e.clientX, e.clientY); last = performance.now();
+      }, { passive: true });
+      document.addEventListener('mouseleave', function () { last = -1e9; });
+      function wander(now) {
+        if (now < hold) return;
+        var pool = entries.filter(function (e) { return e !== current; });
+        current = pool[Math.floor(Math.random() * pool.length)] || current;
+        spot = Math.random();                        // somewhere along the title
+        hold = now + 2500 + Math.random() * 3500;   // look there for 2.5 to 6 s
+      }
+      (function frame(now) {
+        if (now - last > 4000) {
+          wander(now);
+          if (current) { var r = current.getBoundingClientRect(); aim(r.left + r.width * spot, r.top + r.height / 2); }
+        }
+        x += (tx - x) * 0.045; y += (ty - y) * 0.045;
+        iris.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')');
+        requestAnimationFrame(frame);
+      })(0);
+      // an occasional blink, 6 to 18 s apart
+      (function blink() {
+        setTimeout(function () {
+          eye.classList.add('blink');
+          setTimeout(function () { eye.classList.remove('blink'); blink(); }, 220);
+        }, 6000 + Math.random() * 12000);
+      })();
     })();
   </script>
 </body>
