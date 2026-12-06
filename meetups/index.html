@@ -44,20 +44,18 @@
       margin: clamp(3rem, 10vh, 7rem) 0 clamp(2rem, 6vh, 4rem) -.03em;
     }
     ol { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
-    li + li { margin-top: 12px; }
-    .session {
-      display: block; padding: 16px 22px 16px 20px; border-radius: 20px;
-      background: rgba(255,255,255,.40); border: 1px solid rgba(61,79,70,.14);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
-      text-decoration: none; transition: background .25s, transform .25s;
-    }
-    .session:hover { background: rgba(255,255,255,.62); transform: translateY(-1px); }
-    .session .label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    /* plain list: date above title, a dashed rule between entries */
+    li { padding: 18px 0; }
+    li + li { border-top: 1.5px dashed var(--line); }
+    .session { display: block; text-decoration: none; }
+    .session .label { display: block; font-size: .95rem; color: var(--ink-soft); }
     .session strong {
-      display: inline-block; margin-top: 4px;
+      display: inline-block; margin-top: 2px;
       font-family: var(--font-display); font-variation-settings: "opsz" 48, "SOFT" 100, "WONK" 1;
-      font-weight: 500; font-size: 1.5rem; line-height: 1.12;
+      font-weight: 500; font-size: 1.6rem; line-height: 1.12;
+      transition: color .25s;
     }
+    .session:hover strong { color: var(--magenta); }
   </style>
 </head>
 <body>
@@ -69,14 +67,14 @@
     </nav>
     <h1>Sessions</h1>
     <ol reversed>
+      <!-- data-date: ISO date of the session, or empty while it is still TBD;
+           data-time: optional start time (Swiss time), shown while upcoming -->
       <li data-date="">
         <a class="session" href="sentience-engineering/">
           <span class="label">TBD</span>
           <strong>Sentience Engineering</strong>
         </a>
       </li>
-      <!-- data-date: ISO date of the session, or empty while it is still TBD;
-           data-time: optional start time (Swiss time), shown while upcoming -->
       <li data-date="2026-10-06" data-time="20:00">
         <a class="session" href="biological-naturalism/">
           <span class="label">6 Oct 2026, 20:00 Swiss time</span>
